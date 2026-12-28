@@ -1,5 +1,4 @@
 Appium-Python-Client==5.3.1
--e git+https://github.com/nanicoder/appium-testing.git@3e23563233cf3fd3105a54341e205d0b1d7247c7#egg=appium_testing
 attrs==26.1.0
 certifi==2026.11.20
 decorator==5.3.2
