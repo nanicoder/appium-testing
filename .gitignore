@@ -229,3 +229,4 @@ reports/
 node_modules/
 apps/
 .DS_Store
+.env

@@ -9,5 +9,6 @@
             "path": "/bin/zsh",
             "args": ["-l", "-i"]
         }
-    }
+    },
+    "python.terminal.useEnvFile": true
 }
