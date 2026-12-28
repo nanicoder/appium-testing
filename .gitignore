@@ -223,3 +223,9 @@ __marimo__/
 .streamlit/secrets.toml
 node_modules
 .venv/
+__pycache__/
+.pytest_cache/
+reports/
+node_modules/
+apps/
+.DS_Store

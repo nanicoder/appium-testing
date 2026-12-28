@@ -1,25 +1,36 @@
-"""Shared pytest fixtures for Appium tests."""
+import json
+from pathlib import Path
 
 import pytest
-from appium import webdriver
-from appium.options.android import UiAutomator2Options
-from appium.options.ios import XCUITestOptions
 
-from appium_framework.config import AppiumConfig
+from core.driver_factory import create_driver
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def pytest_addoption(parser):
+    parser.addoption("--platform", default="android", choices=["android", "ios"])
 
 
 @pytest.fixture
-def driver():
-    config = AppiumConfig.from_env()
-    options_type = (
-        UiAutomator2Options if config.platform == "Android" else XCUITestOptions
-    )
-    options = options_type().load_capabilities(config.capabilities())
-    session = webdriver.Remote(
-        command_executor=config.server_url,
-        options=options,
-    )
-    try:
-        yield session
-    finally:
-        session.quit()
+def users():
+    return json.loads((ROOT / "data" / "users.json").read_text())
+
+
+@pytest.fixture
+def driver(request):
+    driver = create_driver(request.config.getoption("--platform"))
+    yield driver
+    report = getattr(request.node, "rep_call", None)
+    if report and report.failed:
+        folder = ROOT / "reports" / "screenshots"
+        folder.mkdir(parents=True, exist_ok=True)
+        driver.save_screenshot(str(folder / f"{request.node.name}.png"))
+    driver.quit()
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"rep_{report.when}", report)
