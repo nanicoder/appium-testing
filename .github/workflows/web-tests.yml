@@ -1,0 +1,33 @@
+name: Web tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      standard: bob@example.com
+      locked: alice@example.com
+      standard_user: standard_user
+      locked_out_user: locked_out_user
+      standard_password: ${{ secrets.STANDARD_PASSWORD }}
+      locked_password: ${{ secrets.LOCKED_PASSWORD }}
+      standard_user_password: ${{ secrets.STANDARD_USER_PASSWORD }}
+      locked_out_user_password: ${{ secrets.LOCKED_OUT_USER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - run: pytest tests/test_selenium_web_login.py tests/test_web_login.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-report
+          path: reports/

@@ -78,6 +78,8 @@ def web_driver():
     options.add_experimental_option(
         "prefs", {"profile.password_manager_leak_detection": False}
     )
+    if os.getenv("CI"):
+        options.add_argument("--headless=new")
     driver = webdriver.Chrome(options=options)
     yield driver
     driver.quit()
