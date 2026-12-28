@@ -1,6 +1,7 @@
 Appium-Python-Client==5.3.1
 attrs==26.1.0
 certifi==2026.11.20
+charset-normalizer==3.5.3
 decorator==5.3.2
 docutils==0.23.2
 geographiclib==2.1
@@ -29,6 +30,7 @@ pytest-playwright==0.10.0
 python-dotenv==1.2.5
 python-slugify==9.2.1
 PyYAML==6.0.5
+requests==2.34.2
 robotframework==7.5.1
 robotframework-appiumlibrary==3.2.1
 selenium==4.55.0
