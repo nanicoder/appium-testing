@@ -14,6 +14,8 @@ jobs:
       locked: alice@example.com
       standard_user: standard_user
       locked_out_user: locked_out_user
+      visual_user: visual_user
+      visual_user_password: ${{ secrets.VISUAL_USER_PASSWORD }}
       standard_password: ${{ secrets.STANDARD_PASSWORD }}
       locked_password: ${{ secrets.LOCKED_PASSWORD }}
       standard_user_password: ${{ secrets.STANDARD_USER_PASSWORD }}

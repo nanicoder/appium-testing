@@ -6,8 +6,6 @@ from selenium import webdriver
 import pytest
 from pytest_bdd import given
 
-
-
 from dotenv import load_dotenv
 
 from core.driver_factory import create_driver
@@ -44,6 +42,7 @@ def users():
         "locked": account("locked", "locked_password"),
         "web_standard": account("standard_user", "standard_user_password"),
         "web_locked": account("locked_out_user", "locked_out_user_password"),
+        "web_visual_user": account("visual_user", "visual_user_password"),
     }
 
 @pytest.fixture
