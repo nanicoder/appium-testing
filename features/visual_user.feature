@@ -13,5 +13,9 @@ Feature: Visual user on Sauce Demo
 
   Scenario: Add an item to the cart
     When I log in as the visual user
-    And I add the "Sauce Labs Backpack" to the cart
+    And I add the {"item_name"} to the cart
     Then the cart should show 1 item
+    | item_name |
+    | Sauce Labs Backpack |
+
+    

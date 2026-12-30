@@ -22,9 +22,9 @@ def log_in_with_password(login_page, users, password):
     login_page.login_user(username=users["web_visual_user"]["username"], password=password)
 
 
-@when("I add the backpack to the cart")
-def add_backpack(login_page):
-    login_page.add_backpack_to_cart()
+@when(parsers.parse("I add the {item_name} to the cart"))
+def add_backpack(login_page, item_name):
+    login_page.add_item_to_cart(item_name)
 
 
 @then(parsers.parse('the page title should be "{title}"'))
