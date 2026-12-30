@@ -33,4 +33,11 @@ for num in nums:
 print("Highest number:", highest_number)
 print("Lowest number:", lowest_number)
 
+#parse the json
+import json
+
+json_data = '{"name": "New York", "country": "USA"}'
+parsed_data = json.loads(json_data)
+print("Name:", parsed_data["name"])
+print("Country:", parsed_data["country"])
 
